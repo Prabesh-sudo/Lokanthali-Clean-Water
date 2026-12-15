@@ -36,7 +36,7 @@
   {
     "id": "4",
     "area": "Ananda Dole",
-    "sourceType": "Borewell",
+    "sourceType": "Municipal tap",
     "supplyDays": "Daily",
     "supplyTime": "5:00-7:00 AM",
     "durationHours": 2,
