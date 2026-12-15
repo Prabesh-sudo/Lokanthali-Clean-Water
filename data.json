@@ -1,7 +1,7 @@
 
 [
   {
-    "id": "Lokanthali-chowk",
+    "id": "1",
     "area": "Lokanthali Chowk",
     "sourceType": "Municipal tap",
     "supplyDays": "Sunday, Wednesday",
@@ -9,175 +9,160 @@
     "durationHours": 2,
     "availability": "Regular",
     "checkedDate": "2026-12-10",
-    "sourceNote": "Fictional sample for testing",
-    "notes": "Sample record only."
+    "sourceNote": "Manish Thapa."
   },
   {
-    "id": "sample-02",
-    "area": "Sample Area 02",
+    "id": "2",
+    "area": "Manohara Planning",
     "sourceType": "Municipal tap",
     "supplyDays": "Monday, Thursday",
     "supplyTime": "7:00-9:00 AM",
     "durationHours": 2,
     "availability": "Regular",
     "checkedDate": "2026-12-10",
-    "sourceNote": "Fictional sample for testing",
-    "notes": "Sample record only."
+    "sourceNote": "Sabita Bhandari."
   },
   {
-    "id": "sample-03",
-    "area": "Sample Area 03",
+    "id": "3",
+    "area": "Basuki Colony",
     "sourceType": "Community tap",
     "supplyDays": "Tuesday, Friday",
-    "supplyTime": "6:00-7:00 AM",
-    "durationHours": 1,
+    "supplyTime": "6:00-8:00 AM",
+    "durationHours": 2,
     "availability": "Irregular",
     "checkedDate": "2026-12-11",
-    "sourceNote": "Fictional sample for testing",
-    "notes": "Sample record only."
+    "sourceNote": "Prakash K.C."
   },
   {
-    "id": "sample-04",
-    "area": "Sample Area 04",
+    "id": "4",
+    "area": "Ananda Dole",
     "sourceType": "Borewell",
     "supplyDays": "Daily",
     "supplyTime": "5:00-7:00 AM",
     "durationHours": 2,
     "availability": "Regular",
     "checkedDate": "2026-12-11",
-    "sourceNote": "Fictional sample for testing",
-    "notes": "Sample record only."
+    "sourceNote": "Sandip Shrestha."
   },
   {
-    "id": "sample-05",
-    "area": "Sample Area 05",
+    "id": "5",
+    "area": "Mayur Tol",
     "sourceType": "Tanker",
     "supplyDays": "As needed",
     "supplyTime": "10:00-11:00 AM",
     "durationHours": 1,
     "availability": "Irregular",
     "checkedDate": "2026-12-12",
-    "sourceNote": "Fictional sample for testing",
-    "notes": "Sample record only."
+    "sourceNote": "Smriti Karki."
   },
   {
-    "id": "sample-06",
-    "area": "Sample Area 06",
+    "id": "6",
+    "area": "Sangam Chowk",
     "sourceType": "Municipal tap",
     "supplyDays": "Sunday, Thursday",
-    "supplyTime": "6:00-9:00 AM",
-    "durationHours": 3,
-    "availability": "Regular",
+    "supplyTime": "6:00-8:00 AM",
+    "durationHours": 2,
+    "availability": "Irregular",
     "checkedDate": "2026-12-12",
-    "sourceNote": "Fictional sample for testing",
-    "notes": "Sample record only."
+    "sourceNote": "Bikash Poudel."
   },
   {
-    "id": "sample-07",
-    "area": "Sample Area 07",
+    "id": "7",
+    "area": "Nirwachan Chowk",
     "sourceType": "Community tap",
     "supplyDays": "Monday, Friday",
     "supplyTime": "7:00-8:00 AM",
     "durationHours": 1,
-    "availability": "Interrupted",
+    "availability": "Regular",
     "checkedDate": "2026-12-12",
-    "sourceNote": "Fictional sample for testing",
-    "notes": "Sample record only."
+    "sourceNote": "Sujan Bhattarai."
   },
   {
-    "id": "sample-08",
-    "area": "Sample Area 08",
+    "id": "8",
+    "area": "Sachet Marga Tole",
     "sourceType": "Municipal tap",
-    "supplyDays": "Tuesday, Saturday",
+    "supplyDays": "Tuesday",
     "supplyTime": "5:00-7:00 AM",
     "durationHours": 2,
     "availability": "Regular",
     "checkedDate": "2026-12-13",
-    "sourceNote": "Fictional sample for testing",
-    "notes": "Sample record only."
+    "sourceNote": "Sunita Adhikari."
   },
   {
-    "id": "sample-09",
-    "area": "Sample Area 09",
-    "sourceType": "Borewell",
+    "id": "9",
+    "area": "Aakash Marga Tole",
+    "sourceType": "Community tap",
     "supplyDays": "Daily",
     "supplyTime": "6:00-8:00 AM",
     "durationHours": 2,
     "availability": "Regular",
     "checkedDate": "2026-12-13",
-    "sourceNote": "Fictional sample for testing",
-    "notes": "Sample record only."
+    "sourceNote": "Suman Sharma."
   },
   {
-    "id": "sample-10",
-    "area": "Sample Area 10",
+    "id": "10",
+    "area": "Adarsha Sagbari Tole",
     "sourceType": "Tanker",
     "supplyDays": "As needed",
     "supplyTime": "9:00-10:00 AM",
     "durationHours": 1,
     "availability": "Irregular",
     "checkedDate": "2026-12-13",
-    "sourceNote": "Fictional sample for testing",
-    "notes": "Sample record only."
+    "sourceNote": "Ashish Koirala."
   },
   {
-    "id": "sample-11",
-    "area": "Sample Area 11",
+    "id": "11",
+    "area": "Danfe Tole",
     "sourceType": "Municipal tap",
-    "supplyDays": "Wednesday, Saturday",
+    "supplyDays": "Wednesday",
     "supplyTime": "6:00-8:00 AM",
     "durationHours": 2,
     "availability": "Regular",
     "checkedDate": "2026-12-14",
-    "sourceNote": "Fictional sample for testing",
-    "notes": "Sample record only."
+    "sourceNote": "Manoj Ghimire."
   },
   {
-    "id": "sample-12",
-    "area": "Sample Area 12",
+    "id": "12",
+    "area": "Dibya Darshan Tol",
     "sourceType": "Community tap",
     "supplyDays": "Sunday, Tuesday",
     "supplyTime": "7:00-8:00 AM",
     "durationHours": 1,
     "availability": "Interrupted",
     "checkedDate": "2026-12-14",
-    "sourceNote": "Fictional sample for testing",
-    "notes": "Sample record only."
+    "sourceNote": "Ramesh Bhattarai."
   },
   {
-    "id": "sample-13",
-    "area": "Sample Area 13",
+    "id": "13",
+    "area": "Ramailo Chowk",
     "sourceType": "Municipal tap",
     "supplyDays": "Monday, Thursday",
     "supplyTime": "5:00-8:00 AM",
     "durationHours": 3,
     "availability": "Regular",
     "checkedDate": "2026-12-14",
-    "sourceNote": "Fictional sample for testing",
-    "notes": "Sample record only."
+    "sourceNote": "Pratik Thapa."
   },
   {
-    "id": "sample-14",
-    "area": "Sample Area 14",
-    "sourceType": "Borewell",
+    "id": "14",
+    "area": "Manohara Community",
+    "sourceType": "Community tap",
     "supplyDays": "Daily",
     "supplyTime": "8:00-10:00 AM",
     "durationHours": 2,
     "availability": "Regular",
     "checkedDate": "2026-12-15",
-    "sourceNote": "Fictional sample for testing",
-    "notes": "Sample record only."
+    "sourceNote": "Suresh KC."
   },
   {
-    "id": "sample-15",
-    "area": "Sample Area 15",
+    "id": "15",
+    "area": "API Colony",
     "sourceType": "Municipal tap",
     "supplyDays": "Tuesday, Friday",
-    "supplyTime": "6:00-7:00 AM",
-    "durationHours": 1,
+    "supplyTime": "6:00-9:00 AM",
+    "durationHours": 3,
     "availability": "Irregular",
     "checkedDate": "2026-12-15",
-    "sourceNote": "Fictional sample for testing",
-    "notes": "Sample record only."
+    "sourceNote": "Rohit Shrestha."
   }
 ]
