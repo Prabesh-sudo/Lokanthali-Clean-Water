@@ -37,9 +37,9 @@ Copy three response-header names and values from your own Network panel. Explain
 | ETag or Last-Modified | [W/"6b226bba-1077"]
 
 ## 6. What happens on a second load?
-Reload the page and inspect the page and `data.json` requests. Record whether the response is `304 Not Modified`, `200` with a cache indication, or another result. Attach a screenshot as `screenshots/second-load.png`.
+![Second Load Screenshot](screenshots/second-load.png)
 
-My observation: [After the reload data.json requests is different with the status of 304 and the size of the data.json is 0.1kb.]
+My observation: [After the reload the main html file is set to be 304 not modified and the size of the data.json is 0.1kb and the remaining others is set to be 0.2kb.]
 
 ## 7. DNS lookup
 Open Command Prompt / PowerShell / Terminal and run:
