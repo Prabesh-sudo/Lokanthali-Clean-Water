@@ -3,12 +3,12 @@
 Complete this file only after publishing the site to GitHub Pages and testing your own live website. Replace every square-bracket placeholder with your real DevTools observations and add your own screenshots.
 
 ## 1. My live page URL
-`https://[YOUR-USERNAME].github.io/[REPOSITORY-NAME]/`
+`https://romanshabhattarai-art.github.io/Lokanthali-Clean-Water/
 
 ## 2. Full anatomy of the URL
 - Scheme: `https`
-- Host: `[YOUR-USERNAME].github.io`
-- Path: `/[REPOSITORY-NAME]/`
+- Host: `[romanshabhattarai-art].github.io`
+- Path: `/[Lokanthali-Clean-Water]/`
 - Query string: `[none, or write the actual query string]`
 
 ## 3. Page request
@@ -17,18 +17,20 @@ Complete this file only after publishing the site to GitHub Pages and testing yo
 3. Reload the page.
 4. Select the request for the page/document.
 5. Record:
-   - Request URL: [paste actual URL]
-   - Request method: [usually GET – verify]
-   - Status code: [record actual status]
-6. Screenshot: `screenshots/page-request.png`
+   - Request URL: [
+   https://romanshabhattarai-art.github.io/Lokanthali-Clean-Water/]
+   - Request method: [GET]
+   - Status code: [304 Not Modified]
+6. Screenshot: `![Screenshot](image.png)`
 
 ## 4. data.json request
 1. In Network, select the `data.json` request.
 2. Record:
-   - Request URL: [paste actual URL]
-   - Request method: [record actual method]
-   - Status code: [record actual status]
-3. Screenshot: `screenshots/data-json-request.png`
+   - Request URL: [
+   https://romanshabhattarai-art.github.io/Lokanthali-Clean-Water/data.json]
+   - Request method: [GET]
+   - Status code: [200 OK (from disk cache)]
+3. Screenshot: `s![Json Screenshot]](image-1.png)`
 
 ## 5. Three response headers
 Copy three response-header names and values from your own Network panel. Explain them in your own words.
