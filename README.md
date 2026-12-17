@@ -59,3 +59,34 @@ These are background references. They do not replace the student's own 15-record
 ## Project Screenshot
 
 ![Lokanthali Water Watch](screenshots/Lighthouse.png)
+
+## Water Data Collection
+
+The website loads water supply information from data.json
+using JavaScript fetch() and displays the records dynamically.
+
+The collected information includes:
+
+- Record ID
+- Area / Tole
+- Ward
+- Water source type
+- Supply days
+- Supply time
+- Supply duration
+- Availability
+- Date checked
+- Source and additional notes
+
+A minimum of 15 locally verified records is included
+in the project data.
+
+## Run the Website
+
+1. Open the project folder in VS Code.
+2. Open index.html.
+3. Select Open with Live Server.
+4. Navigate to Water Information Records.
+5. Test searching, filtering and sorting.
+6. Test adding a new record.
+7. Test the favourites feature.
