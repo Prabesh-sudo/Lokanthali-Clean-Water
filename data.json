@@ -1,4 +1,3 @@
-
 [
   {
     "id": "1",
@@ -133,7 +132,7 @@
     "MinimumJarPerWeek": "2 jars",
     "supplyDays": "As needed",
     "supplyTime": "As needed",
-    "durationHours": "no fix time",
+    "durationHours": "null",
     "availability": "Interrupted",
     "checkedDate": "2026-12-14",
     "sourceNote": "Ramesh Bhattarai."
@@ -163,11 +162,14 @@
   {
     "id": "15",
     "area": "API Colony",
-     "sourceType": ["Jar", "Municipal Tap"],
+    "sourceType": ["Jar", "Municipal Tap"],
     "supplyDays": "Tuesday, Friday",
     "supplyTime": "6:00-9:00 AM",
     "durationHours": 3,
-    "availability": ["Jar is taken as per the requirement", "Municipal tap is regular"],
+    "availability": [
+      "Jar is taken as per the requirement",
+      "Municipal tap is regular"
+    ],
     "checkedDate": "2026-12-15",
     "sourceNote": "Rohit Shrestha."
   }

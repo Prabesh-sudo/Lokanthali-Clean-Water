@@ -24,8 +24,10 @@ const readJSON = (key, fallback) => {
   }
 };
 
-const saveRecords = () => localStorage.setItem(STORAGE_RECORDS, JSON.stringify(records));
-const saveFavourites = () => localStorage.setItem(STORAGE_FAVOURITES, JSON.stringify(favourites));
+const saveRecords = () =>
+  localStorage.setItem(STORAGE_RECORDS, JSON.stringify(records));
+const saveFavourites = () =>
+  localStorage.setItem(STORAGE_FAVOURITES, JSON.stringify(favourites));
 
 const loadRecords = async () => {
   try {
@@ -51,27 +53,48 @@ const getVisibleRecords = () => {
   return records
     .filter((record) => {
       const searchableText = [
-        record.area, record.sourceType, record.supplyDays, record.supplyTime,
-        record.availability, record.sourceNote, record.notes
-      ].join(" ").toLowerCase();
+        record.area,
+        record.sourceType,
+        record.supplyDays,
+        record.supplyTime,
+        record.availability,
+        record.sourceNote,
+        record.notes,
+      ]
+        .join(" ")
+        .toLowerCase();
       const matchesSearch = searchableText.includes(searchText);
-      const matchesCategory = selectedCategory === "all" || record.sourceType === selectedCategory;
-      const matchesFavourite = !showOnlyFavourites || favourites.includes(record.id);
+      const matchesCategory =
+        selectedCategory === "all" || record.sourceType === selectedCategory;
+      const matchesFavourite =
+        !showOnlyFavourites || favourites.includes(record.id);
       return matchesSearch && matchesCategory && matchesFavourite;
     })
-    .sort((a, b) => sortSelect.value === "low-high"
-      ? Number(a.durationHours) - Number(b.durationHours)
-      : Number(b.durationHours) - Number(a.durationHours));
+    .sort((a, b) =>
+      sortSelect.value === "low-high"
+        ? Number(a.durationHours) - Number(b.durationHours)
+        : Number(b.durationHours) - Number(a.durationHours),
+    );
 };
 
 const updateSummary = (visibleRecords) => {
-  const totalDuration = visibleRecords.reduce((sum, record) => sum + Number(record.durationHours), 0);
-  const durationRecords = visibleRecords.filter((record) => Number.isFinite(Number(record.durationHours)));
-  const average = durationRecords.length ? totalDuration / durationRecords.length : null;
-  const regular = visibleRecords.filter((record) => record.availability === "Regular").length;
+  const totalDuration = visibleRecords.reduce(
+    (sum, record) => sum + Number(record.durationHours),
+    0,
+  );
+  const durationRecords = visibleRecords.filter((record) =>
+    Number.isFinite(Number(record.durationHours)),
+  );
+  const average = durationRecords.length
+    ? totalDuration / durationRecords.length
+    : null;
+  const regular = visibleRecords.filter(
+    (record) => record.availability === "Regular",
+  ).length;
 
   document.querySelector("#record-count").textContent = visibleRecords.length;
-  document.querySelector("#average-duration").textContent = average === null ? "—" : average.toFixed(2);
+  document.querySelector("#average-duration").textContent =
+    average === null ? "—" : average.toFixed(2);
   document.querySelector("#regular-count").textContent = regular;
 };
 
@@ -80,7 +103,9 @@ const createRecordCard = (record) => {
   article.className = "record-card";
   article.dataset.id = record.id;
 
-  const safeAvailability = String(record.availability).toLowerCase().replaceAll(" ", "-");
+  const safeAvailability = String(record.availability)
+    .toLowerCase()
+    .replaceAll(" ", "-");
   article.innerHTML = `
     <div class="record-top">
       <div>
@@ -107,9 +132,18 @@ const createRecordCard = (record) => {
   return article;
 };
 
-const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
-  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
-}[character]));
+const escapeHTML = (value) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (character) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;",
+      })[character],
+  );
 
 const renderRecords = () => {
   const visibleRecords = getVisibleRecords();
@@ -118,9 +152,10 @@ const renderRecords = () => {
 
   const message = document.querySelector("#results-message");
   if (visibleRecords.length === 0) {
-    message.textContent = records.length === 0
-      ? "No local records have been added yet. Collect and add verified information using the form below."
-      : "No records match your search or selected filter. Try another word or choose a different source type.";
+    message.textContent =
+      records.length === 0
+        ? "No local records have been added yet. Collect and add verified information using the form below."
+        : "No records match your search or selected filter. Try another word or choose a different source type.";
   } else {
     message.textContent = `Showing ${visibleRecords.length} of ${records.length} record(s).`;
   }
@@ -130,22 +165,37 @@ const showError = (fieldName, message) => {
   const errorElement = document.querySelector(`#${fieldName}-error`);
   const inputElement = document.querySelector(`#${fieldName}`);
   if (errorElement) errorElement.textContent = message;
-  if (inputElement) inputElement.classList.toggle("input-error", Boolean(message));
+  if (inputElement)
+    inputElement.classList.toggle("input-error", Boolean(message));
 };
 
 const validateForm = (formData) => {
   const rules = {
     area: formData.area.trim() ? "" : "Enter the area or tole.",
     sourceType: formData.sourceType ? "" : "Choose a water source type.",
-    supplyDays: formData.supplyDays.trim() ? "" : "Enter the supply days or frequency.",
-    duration: formData.durationHours !== "" && Number(formData.durationHours) >= 0 && Number(formData.durationHours) <= 24
-      ? "" : "Enter a number from 0 to 24 hours.",
-    availability: formData.availability ? "" : "Choose an availability category.",
-    "checked-date": formData.checkedDate ? "" : "Select the date you checked the information.",
-    "source-note": formData.sourceNote.trim() ? "" : "Explain where the information came from."
+    supplyDays: formData.supplyDays.trim()
+      ? ""
+      : "Enter the supply days or frequency.",
+    duration:
+      formData.durationHours !== "" &&
+      Number(formData.durationHours) >= 0 &&
+      Number(formData.durationHours) <= 24
+        ? ""
+        : "Enter a number from 0 to 24 hours.",
+    availability: formData.availability
+      ? ""
+      : "Choose an availability category.",
+    "checked-date": formData.checkedDate
+      ? ""
+      : "Select the date you checked the information.",
+    "source-note": formData.sourceNote.trim()
+      ? ""
+      : "Explain where the information came from.",
   };
 
-  Object.entries(rules).forEach(([field, message]) => showError(field, message));
+  Object.entries(rules).forEach(([field, message]) =>
+    showError(field, message),
+  );
   return Object.values(rules).every((message) => message === "");
 };
 
@@ -160,7 +210,7 @@ form.addEventListener("submit", (event) => {
     availability: form.elements.availability.value,
     checkedDate: form.elements["checked-date"].value,
     sourceNote: form.elements["source-note"].value,
-    notes: form.elements.notes.value
+    notes: form.elements.notes.value,
   };
 
   if (!validateForm(formData)) {
@@ -172,7 +222,7 @@ form.addEventListener("submit", (event) => {
   const newRecord = {
     id: `local-${Date.now()}`,
     ...formData,
-    durationHours: Number(formData.durationHours)
+    durationHours: Number(formData.durationHours),
   };
   records.push(newRecord);
   const savedRecords = readJSON(STORAGE_RECORDS, []);
@@ -180,13 +230,29 @@ form.addEventListener("submit", (event) => {
   localStorage.setItem(STORAGE_RECORDS, JSON.stringify(savedRecords));
 
   form.reset();
-  document.querySelectorAll(".error").forEach((element) => { element.textContent = ""; });
-  document.querySelectorAll(".input-error").forEach((element) => element.classList.remove("input-error"));
-  formMessage.textContent = "Your record has been added to this browser. Please also add its source to sources.md for your assignment.";
+  document.querySelectorAll(".error").forEach((element) => {
+    element.textContent = "";
+  });
+  document
+    .querySelectorAll(".input-error")
+    .forEach((element) => element.classList.remove("input-error"));
+  formMessage.textContent =
+    "Your record has been added to this browser. Please also add its source to sources.md for your assignment.";
   formMessage.className = "form-message success";
   renderRecords();
 });
 
+const validDurations = data
+  .map((item) => Number(item.durationHours))
+  .filter((value) => Number.isFinite(value));
+
+const averageDuration = validDurations.length
+  ? validDurations.reduce((total, value) => total + value, 0) /
+    validDurations.length
+  : 0;
+
+document.getElementById("averageDuration").textContent =
+  averageDuration.toFixed(2);
 searchInput.addEventListener("input", renderRecords);
 categoryFilter.addEventListener("change", renderRecords);
 sortSelect.addEventListener("change", renderRecords);
@@ -194,7 +260,9 @@ sortSelect.addEventListener("change", renderRecords);
 favouritesButton.addEventListener("click", () => {
   showOnlyFavourites = !showOnlyFavourites;
   favouritesButton.setAttribute("aria-pressed", String(showOnlyFavourites));
-  favouritesButton.textContent = showOnlyFavourites ? "★ Show all records" : "★ Show favourites";
+  favouritesButton.textContent = showOnlyFavourites
+    ? "★ Show all records"
+    : "★ Show favourites";
   renderRecords();
 });
 
