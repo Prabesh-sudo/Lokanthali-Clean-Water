@@ -1,7 +1,9 @@
-const DATA_URL = "data.json";
+const DATA_URL = "./data.json";
+
 const STORAGE_RECORDS = "lokanthali-water-records";
 const STORAGE_FAVOURITES = "lokanthali-water-favourites";
 
+// HTML elements
 const recordsGrid = document.querySelector("#records-grid");
 const searchInput = document.querySelector("#search-input");
 const categoryFilter = document.querySelector("#category-filter");
@@ -9,43 +11,118 @@ const sortSelect = document.querySelector("#sort-select");
 const favouritesButton = document.querySelector("#show-favourites");
 const form = document.querySelector("#record-form");
 const formMessage = document.querySelector("#form-message");
+const resultsMessage = document.querySelector("#results-message");
 
 let records = [];
 let favourites = [];
 let showOnlyFavourites = false;
 
+// Safely read localStorage
 const readJSON = (key, fallback) => {
   try {
     const saved = localStorage.getItem(key);
     return saved ? JSON.parse(saved) : fallback;
   } catch (error) {
-    console.error(`Could not read ${key} from localStorage:`, error);
+    console.error("Storage error:", error);
     return fallback;
   }
 };
 
-const saveRecords = () =>
+const saveRecords = () => {
   localStorage.setItem(STORAGE_RECORDS, JSON.stringify(records));
-const saveFavourites = () =>
-  localStorage.setItem(STORAGE_FAVOURITES, JSON.stringify(favourites));
+};
 
+const saveFavourites = () => {
+  localStorage.setItem(STORAGE_FAVOURITES, JSON.stringify(favourites));
+};
+
+// Convert duration into hours
+const convertDuration = (value) => {
+  if (typeof value === "number") return value;
+
+  const text = String(value ?? "").toLowerCase();
+  const number = parseFloat(text);
+
+  if (!Number.isFinite(number)) return 0;
+
+  if (text.includes("min")) return number / 60;
+
+  return number;
+};
+
+// Support both CSV-style and JSON-style property names
+const normalizeRecord = (record, index) => ({
+  id: String(record.record_id ?? record.id ?? index + 1),
+  area: record.area ?? "",
+  ward: record.ward ?? 1,
+  sourceType: record.source_type ?? record.sourceType ?? "",
+  supplyDays: record.supply_days ?? record.supplyDays ?? "",
+  supplyTime: record.supply_time ?? record.supplyTime ?? "",
+  durationHours: convertDuration(record.duration_hours ?? record.durationHours),
+  availability: record.availability ?? "",
+  checkedDate: record.checked_date ?? record.checkedDate ?? "",
+  sourceNote: record.source_note ?? record.sourceNote ?? "",
+  notes: record.notes ?? "",
+  price: record.price ?? "",
+});
+
+// Load records from data.json
 const loadRecords = async () => {
   try {
+    recordsGrid.innerHTML = "<p>Loading water records...</p>";
+
     const response = await fetch(DATA_URL);
-    if (!response.ok) throw new Error(`HTTP status ${response.status}`);
-    const fileRecords = await response.json();
-    const savedRecords = readJSON(STORAGE_RECORDS, []);
-    records = [...fileRecords, ...savedRecords];
+
+    if (!response.ok) {
+      throw new Error("Unable to load data.json");
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+      throw new Error("data.json must contain an array of records.");
+    }
+
+    const fileRecords = data.map(normalizeRecord);
+
+    const savedRecords = readJSON(STORAGE_RECORDS, []).map(normalizeRecord);
+
+    records = [
+      ...fileRecords,
+      ...savedRecords.filter(
+        (saved) => !fileRecords.some((file) => file.id === saved.id),
+      ),
+    ];
+
     favourites = readJSON(STORAGE_FAVOURITES, []);
+
     renderRecords();
   } catch (error) {
     recordsGrid.innerHTML = "";
-    document.querySelector("#results-message").textContent =
-      "Water records could not be loaded. Run this project with VS Code Live Server or GitHub Pages, then check that data.json exists.";
-    console.error("Data loading failed:", error);
+
+    resultsMessage.textContent =
+      "Unable to load water records. Please check data.json and run the website using Live Server.";
+
+    console.error("Loading error:", error);
   }
 };
 
+// Escape HTML to protect displayed content
+const escapeHTML = (value) => {
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    (character) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;",
+      })[character],
+  );
+};
+
+// Get records after search and filtering
 const getVisibleRecords = () => {
   const searchText = searchInput.value.trim().toLowerCase();
   const selectedCategory = categoryFilter.value;
@@ -63,146 +140,201 @@ const getVisibleRecords = () => {
       ]
         .join(" ")
         .toLowerCase();
+
       const matchesSearch = searchableText.includes(searchText);
+
       const matchesCategory =
         selectedCategory === "all" || record.sourceType === selectedCategory;
+
       const matchesFavourite =
         !showOnlyFavourites || favourites.includes(record.id);
+
       return matchesSearch && matchesCategory && matchesFavourite;
     })
-    .sort((a, b) =>
-      sortSelect.value === "low-high"
-        ? Number(a.durationHours) - Number(b.durationHours)
-        : Number(b.durationHours) - Number(a.durationHours),
-    );
+    .sort((a, b) => {
+      if (sortSelect.value === "low-high") {
+        return a.durationHours - b.durationHours;
+      }
+
+      return b.durationHours - a.durationHours;
+    });
 };
 
+// Update dashboard statistics
 const updateSummary = (visibleRecords) => {
-  const totalDuration = visibleRecords.reduce(
-    (sum, record) => sum + Number(record.durationHours),
-    0,
-  );
-  const durationRecords = visibleRecords.filter((record) =>
-    Number.isFinite(Number(record.durationHours)),
-  );
-  const average = durationRecords.length
-    ? totalDuration / durationRecords.length
-    : null;
+  const total = visibleRecords.length;
+
+  const average = total
+    ? visibleRecords.reduce((sum, record) => sum + record.durationHours, 0) /
+      total
+    : 0;
+
   const regular = visibleRecords.filter(
-    (record) => record.availability === "Regular",
+    (record) => String(record.availability).toLowerCase() === "regular",
   ).length;
 
-  document.querySelector("#record-count").textContent = visibleRecords.length;
-  document.querySelector("#average-duration").textContent =
-    average === null ? "—" : average.toFixed(2);
+  document.querySelector("#record-count").textContent = total;
+
+  document.querySelector("#average-duration").textContent = total
+    ? average.toFixed(2)
+    : "—";
+
   document.querySelector("#regular-count").textContent = regular;
 };
 
+// Create individual record cards
 const createRecordCard = (record) => {
   const article = document.createElement("article");
+
   article.className = "record-card";
   article.dataset.id = record.id;
 
-  const safeAvailability = String(record.availability)
+  const isFavourite = favourites.includes(record.id);
+
+  const statusClass = String(record.availability)
     .toLowerCase()
-    .replaceAll(" ", "-");
+    .replace(/\s+/g, "-");
+
   article.innerHTML = `
-    <div class="record-top">
-      <div>
-        <h3>${escapeHTML(record.area)}</h3>
-        <p class="record-meta">${escapeHTML(record.sourceType)} · Ward 1, Lokanthali</p>
-      </div>
-      <span class="status ${safeAvailability}">${escapeHTML(record.availability)}</span>
-    </div>
-    <div class="record-details">
-      <div class="detail"><span>Supply days</span><strong>${escapeHTML(record.supplyDays)}</strong></div>
-      <div class="detail"><span>Usual time</span><strong>${escapeHTML(record.supplyTime || "Not recorded")}</strong></div>
-      <div class="detail"><span>Duration</span><strong>${Number(record.durationHours)} hours</strong></div>
-      <div class="detail"><span>Checked date</span><strong>${escapeHTML(record.checkedDate)}</strong></div>
-    </div>
-    <p class="record-meta">Source: ${escapeHTML(record.sourceNote)}</p>
-    ${record.notes ? `<p>${escapeHTML(record.notes)}</p>` : ""}
-    <div class="card-actions">
-      <span class="record-meta">Community record</span>
-      <button class="favourite-button" type="button" data-action="favourite"
-        aria-pressed="${favourites.includes(record.id)}">
-        ${favourites.includes(record.id) ? "★ Saved" : "☆ Save"}
-      </button>
-    </div>`;
+        <div class="record-top">
+            <div>
+                <h3>${escapeHTML(record.area)}</h3>
+                <p class="record-meta">
+                    ${escapeHTML(record.sourceType)}
+                    · Ward ${escapeHTML(record.ward)}
+                </p>
+            </div>
+
+            <span class="status ${escapeHTML(statusClass)}">
+                ${escapeHTML(record.availability)}
+            </span>
+        </div>
+
+        <div class="record-details">
+
+            <div class="detail">
+                <span>Supply days</span>
+                <strong>${escapeHTML(record.supplyDays)}</strong>
+            </div>
+
+            <div class="detail">
+                <span>Usual time</span>
+                <strong>${escapeHTML(record.supplyTime || "Not recorded")}</strong>
+            </div>
+
+            <div class="detail">
+                <span>Duration</span>
+                <strong>${record.durationHours} hours</strong>
+            </div>
+
+            <div class="detail">
+                <span>Checked date</span>
+                <strong>${escapeHTML(record.checkedDate)}</strong>
+            </div>
+
+        </div>
+
+        ${
+          record.price
+            ? `
+            <p class="record-meta">
+                Price: ${escapeHTML(record.price)}
+            </p>
+        `
+            : ""
+        }
+
+        <p class="record-meta">
+            Source: ${escapeHTML(record.sourceNote)}
+        </p>
+
+        ${
+          record.notes
+            ? `
+            <p>${escapeHTML(record.notes)}</p>
+        `
+            : ""
+        }
+
+        <div class="card-actions">
+            <span class="record-meta">Community record</span>
+
+            <button
+                class="favourite-button"
+                type="button"
+                data-action="favourite"
+                aria-pressed="${isFavourite}"
+            >
+                ${isFavourite ? "★ Saved" : "☆ Save"}
+            </button>
+        </div>
+    `;
+
   return article;
 };
 
-const escapeHTML = (value) =>
-  String(value ?? "").replace(
-    /[&<>"']/g,
-    (character) =>
-      ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;",
-      })[character],
-  );
-
+// Display all matching records
 const renderRecords = () => {
   const visibleRecords = getVisibleRecords();
+
   recordsGrid.replaceChildren(...visibleRecords.map(createRecordCard));
+
   updateSummary(visibleRecords);
 
-  const message = document.querySelector("#results-message");
   if (visibleRecords.length === 0) {
-    message.textContent =
+    resultsMessage.textContent =
       records.length === 0
-        ? "No local records have been added yet. Collect and add verified information using the form below."
-        : "No records match your search or selected filter. Try another word or choose a different source type.";
+        ? "No water records available."
+        : "No matching records found. Try another search.";
   } else {
-    message.textContent = `Showing ${visibleRecords.length} of ${records.length} record(s).`;
+    resultsMessage.textContent = `Showing ${visibleRecords.length} of ${records.length} records.`;
   }
 };
 
-const showError = (fieldName, message) => {
-  const errorElement = document.querySelector(`#${fieldName}-error`);
-  const inputElement = document.querySelector(`#${fieldName}`);
-  if (errorElement) errorElement.textContent = message;
-  if (inputElement)
-    inputElement.classList.toggle("input-error", Boolean(message));
-};
+// Form validation
+const validateForm = (data) => {
+  let valid = true;
 
-const validateForm = (formData) => {
   const rules = {
-    area: formData.area.trim() ? "" : "Enter the area or tole.",
-    sourceType: formData.sourceType ? "" : "Choose a water source type.",
-    supplyDays: formData.supplyDays.trim()
-      ? ""
-      : "Enter the supply days or frequency.",
-    duration:
-      formData.durationHours !== "" &&
-      Number(formData.durationHours) >= 0 &&
-      Number(formData.durationHours) <= 24
-        ? ""
-        : "Enter a number from 0 to 24 hours.",
-    availability: formData.availability
-      ? ""
-      : "Choose an availability category.",
-    "checked-date": formData.checkedDate
-      ? ""
-      : "Select the date you checked the information.",
-    "source-note": formData.sourceNote.trim()
-      ? ""
-      : "Explain where the information came from.",
+    area: data.area.trim() !== "",
+    sourceType: data.sourceType !== "",
+    supplyDays: data.supplyDays.trim() !== "",
+    durationHours:
+      data.durationHours !== "" &&
+      Number(data.durationHours) >= 0 &&
+      Number(data.durationHours) <= 24,
+    availability: data.availability !== "",
+    checkedDate: data.checkedDate !== "",
+    sourceNote: data.sourceNote.trim() !== "",
   };
 
-  Object.entries(rules).forEach(([field, message]) =>
-    showError(field, message),
-  );
-  return Object.values(rules).every((message) => message === "");
+  Object.entries(rules).forEach(([field, isValid]) => {
+    const error = document.querySelector(`#${field}-error`);
+    const input = form.elements[field];
+
+    if (!isValid) {
+      valid = false;
+    }
+
+    if (error) {
+      error.textContent = isValid ? "" : "Please enter a valid value.";
+    }
+
+    if (input) {
+      input.classList.toggle("input-error", !isValid);
+    }
+  });
+
+  return valid;
 };
 
+// Add new water record
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  const formData = {
+
+  const data = {
     area: form.elements.area.value,
+    ward: form.elements.ward?.value || 1,
     sourceType: form.elements.sourceType.value,
     supplyDays: form.elements.supplyDays.value,
     supplyTime: form.elements.supplyTime.value,
@@ -213,63 +345,57 @@ form.addEventListener("submit", (event) => {
     notes: form.elements.notes.value,
   };
 
-  if (!validateForm(formData)) {
+  if (!validateForm(data)) {
     formMessage.textContent = "Please correct the highlighted fields.";
+
     formMessage.className = "form-message failure";
     return;
   }
 
   const newRecord = {
     id: `local-${Date.now()}`,
-    ...formData,
-    durationHours: Number(formData.durationHours),
+    ...data,
+    durationHours: Number(data.durationHours),
   };
+
   records.push(newRecord);
-  const savedRecords = readJSON(STORAGE_RECORDS, []);
-  savedRecords.push(newRecord);
-  localStorage.setItem(STORAGE_RECORDS, JSON.stringify(savedRecords));
+  saveRecords();
 
   form.reset();
-  document.querySelectorAll(".error").forEach((element) => {
-    element.textContent = "";
-  });
-  document
-    .querySelectorAll(".input-error")
-    .forEach((element) => element.classList.remove("input-error"));
-  formMessage.textContent =
-    "Your record has been added to this browser. Please also add its source to sources.md for your assignment.";
+
+  formMessage.textContent = "Your water record has been added successfully!";
+
   formMessage.className = "form-message success";
+
   renderRecords();
 });
 
-const validDurations = data
-  .map((item) => Number(item.durationHours))
-  .filter((value) => Number.isFinite(value));
-
-const averageDuration = validDurations.length
-  ? validDurations.reduce((total, value) => total + value, 0) /
-    validDurations.length
-  : 0;
-
-document.getElementById("averageDuration").textContent =
-  averageDuration.toFixed(2);
+// Search and filter events
 searchInput.addEventListener("input", renderRecords);
+
 categoryFilter.addEventListener("change", renderRecords);
+
 sortSelect.addEventListener("change", renderRecords);
 
+// Favourite filter
 favouritesButton.addEventListener("click", () => {
   showOnlyFavourites = !showOnlyFavourites;
+
   favouritesButton.setAttribute("aria-pressed", String(showOnlyFavourites));
+
   favouritesButton.textContent = showOnlyFavourites
     ? "★ Show all records"
     : "★ Show favourites";
+
   renderRecords();
 });
 
-/* Event delegation: one click listener handles favourite buttons in all cards. */
+// Favourite button event delegation
 recordsGrid.addEventListener("click", (event) => {
   const button = event.target.closest('[data-action="favourite"]');
+
   if (!button) return;
+
   const card = button.closest(".record-card");
   const recordId = card.dataset.id;
 
@@ -281,4 +407,5 @@ recordsGrid.addEventListener("click", (event) => {
   renderRecords();
 });
 
+// Start application
 loadRecords();

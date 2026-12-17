@@ -18,7 +18,7 @@
     "MinimumJarPerWeek": "3 jars",
     "supplyDays": "Everyday as per requirement",
     "supplyTime": "No fix time",
-    "durationHours": 2,
+    "durationHours": 1,
     "availability": "Regular",
     "checkedDate": "2026-12-10",
     "sourceNote": "Sabita Bhandari."
@@ -153,8 +153,8 @@
     "area": "Manohara Community",
     "sourceType": "Community tap",
     "supplyDays": "Daily",
-    "supplyTime": "8:00-10:00 AM",
-    "durationHours": 2,
+    "supplyTime": "8:00-9:00 AM",
+    "durationHours": 1,
     "availability": "Regular",
     "checkedDate": "2026-12-15",
     "sourceNote": "Suresh KC."
