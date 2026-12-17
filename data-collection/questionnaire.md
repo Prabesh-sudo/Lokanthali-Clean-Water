@@ -5,9 +5,11 @@
 **Study area:** Ward 1, Lokanthali, Madhyapur Thimi Municipality, Bhaktapur, Nepal
 
 ## Purpose
+
 To collect community-reported information about local water sources, supply schedules, duration, and availability.
 
 ## Questions
+
 1. What is the name of your area or tole?
 2. Which water source are you reporting: municipal tap, community tap, jar water, tanker, or other?
 3. On which days is water usually available?
@@ -20,6 +22,6 @@ To collect community-reported information about local water sources, supply sche
 10. When was the information checked?
 
 ## Collection notes
-- Ask permission before recording answers.
-- Record a respondent code or source category, not unnecessary personal details.
-- If an answer is uncertain, record it as unconfirmed rather than guessing.
+
+- Asked permission before recording answers.
+- Recorded a respondent code or source category, not unnecessary personal details.
