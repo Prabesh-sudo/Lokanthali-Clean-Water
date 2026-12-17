@@ -7,12 +7,15 @@
 **Study area:** Ward 1, Lokanthali, Madhyapur Thimi Municipality, Bhaktapur, Nepal
 
 ## Project overview
+
 Lokanthali Water Watch is a one-page community information website. It is designed to display locally collected information about water sources, supply days, supply times, duration and reported availability.
 
 ## Who it helps
+
 The site is intended to help residents of Ward 1 compare community-reported water information and submit verified updates.
 
 ## Features
+
 - Reads records from `data.json` using `fetch()`.
 - Builds record cards with JavaScript DOM methods and template literals.
 - Case-insensitive text search.
@@ -26,9 +29,11 @@ The site is intended to help residents of Ward 1 compare community-reported wate
 - Uses semantic HTML and keyboard-visible focus styles.
 
 ## Technology
+
 Only HTML5, CSS3 and plain JavaScript (ES6+) are used. No frameworks or libraries.
 
 ## Run locally
+
 1. Open this folder in Visual Studio Code.
 2. Install/enable the Live Server extension if it is not already installed.
 3. Right-click `index.html` and choose **Open with Live Server**.
@@ -36,14 +41,21 @@ Only HTML5, CSS3 and plain JavaScript (ES6+) are used. No frameworks or librarie
 5. Add verified local records using the form.
 
 ## Important data note
+
 `data.json` starts as an empty array intentionally. The assignment requires the student to collect at least 15 real records personally. Do not invent water supply times, days, duration or availability. Add only information that you personally checked, and document each record in `sources.md`. Records entered through the form are saved in that browser's `localStorage`; copy verified records into `data.json` before submitting the repository so the project has its own 15+ records.
 
 ## Publish
+
 Push the project to a public GitHub repository and enable GitHub Pages from **Settings → Pages → Deploy from a branch → main → /(root)**. The live URL will be `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
 
 ## Official background sources
+
 - Madhyapur Thimi Municipality Ward Profile: https://www.madhyapurthimimun.gov.np/en/ward-profile
 - KUKL water distribution schedules: https://kukl.org.np/downloads
 - KUKL/JICA water quality monitoring information: https://kukl-jica.sakura.ne.jp/water_quality.html
 
 These are background references. They do not replace the student's own 15-record field research.
+
+## Project Screenshot
+
+![Lokanthali Water Watch](lighthouse.png)
