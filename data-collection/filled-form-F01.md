@@ -1,175 +1,47 @@
-# Field Collection Form – F01
+# Field Collection Records – Lokanthali Water Watch
 
-> Complete this form using information actually collected. Do not leave placeholders as if they were verified facts.
+**Project:** Lokanthali Water Watch  
+**Study Area:** Ward 1, Lokanthali, Madhyapur Thimi Municipality, Bhaktapur  
+**Collection Date:** 2026-12-15
 
-## Collection details
+## Water Supply Field Records
 
-- **Record ID:** F01
-- **Collection date (2026-12-15):**
-- \*\*Area / tole:Lokanthali chowk
-- **Ward:** 1
-- \*\*Water source type:Municipal Tap
-- **Supply days:1**
-- **Usual supply time:6:00-8:00 AM**
-- **Supply duration (hours):2**
-- **Availability:** Irregular
+### Record F01–F15
 
-- **Record ID:** F02
-- **Collection date (2026-12-15):**
-- **Area / tole:Manohara Planning**
-- **Ward:** 1
-- **Water source type:Jar**
-- **Supply days:Daily**
-- **Usual supply time:12:00-2:00 PM**
-- **Supply duration (hours):2**
-- **Availability:** Regular
+| Record ID | Area / Tole          | Ward | Water Source Type  | Supply Days | Usual Supply Time |  Duration  | Availability                  |
+| :-------: | -------------------- | :--: | ------------------ | ----------- | ----------------- | :--------: | ----------------------------- |
+|    F01    | Lokanthali Chowk     |  1   | Municipal Tap      | 1           | 6:00–8:00 AM      |  2 hours   | Irregular                     |
+|    F02    | Manohara Planning    |  1   | Jar                | Daily       | 12:00–2:00 PM     |  2 hours   | Regular                       |
+|    F03    | Basuki Colony        |  1   | Community Tap      | 1           | 6:00–8:00 AM      |  2 hours   | Irregular                     |
+|    F04    | Aananda Dole         |  1   | Municipal Tap      | 1           | 5:00–7:00 AM      |  2 hours   | Regular                       |
+|    F05    | Mayur Tole           |  1   | Tanker             | As needed   | 8:00–10:00 AM     |  2 hours   | As needed                     |
+|    F06    | Sangam Chowk         |  1   | Jar                | As needed   | As per source     | 30 minutes | Regular                       |
+|    F07    | Nirwachan Chowk      |  1   | Community Tap      | 1           | 7:00–8:00 AM      |  2 hours   | Regular                       |
+|    F08    | Sachet Marga Tole    |  1   | Municipal Tap      | 1           | 5:00–7:00 AM      |  2 hours   | Regular                       |
+|    F09    | Aakash Marga Tole    |  1   | Community Tap      | 1           | 6:00–8:00 AM      |  2 hours   | Regular                       |
+|    F10    | Adarsha Sagbari Tole |  1   | Tanker             | As needed   | 7:00–8:00 AM      |   1 hour   | Irregular                     |
+|    F11    | Danfe Tole           |  1   | Municipal Tap      | 1           | 6:00–8:00 AM      |  2 hours   | Regular                       |
+|    F12    | Dibya Darshan Tole   |  1   | Jar                | As needed   | 7:00–8:00 AM      |   1 hour   | Interrupted                   |
+|    F13    | Ramailo Chowk        |  1   | Municipal Tap      | 1           | 5:00–8:00 AM      |  3 hours   | Regular                       |
+|    F14    | Manohara Community   |  1   | Community Tap      | 1           | 8:00–9:00 AM      |   1 hour   | Regular                       |
+|    F15    | API Colony           |  1   | Municipal Tap, Jar | 1           | 6:00–9:00 AM      |  3 hours   | Regular / As required for jar |
 
-- **Record ID:** F03
-- **Collection date (2026-12-15):**
-- **Area / tole:Basuki Colony**
-- **Ward:** 1
-- **Water source type:Community Tap**
-- **Supply days:1**
-- **Usual supply time:6:00-8:00 AM**
-- **Supply duration (hours):2**
-- **Availability:** Irregular
+---
 
-- **Record ID:** F04
-- **Collection date (2026-12-15):**
-- **Area / tole:Aananda Dole**
-- **Ward:** 1
-- \*\*Water source type:Municipal Tap
-- **Supply days:1**
-- **Usual supply time:5:00-7:00 AM**
-- **Supply duration (hours):2**
-- **Availability:** Regular
+## Field Collection Summary
 
-- **Record ID:** F05
-- **Collection date (2026-12-15):**
-- **Area / tole:Mayur Tole**
-- **Ward:** 1
-- **Water source type:Tanker**
-- **Supply days:As needed**
-- **Usual supply time:8:00-10:00 AM**
-- **Supply duration (hours):2**
-- **Availability:As nneded**
+| Particulars        | Details                                   |
+| ------------------ | ----------------------------------------- |
+| Total Records      | 15                                        |
+| Study Ward         | Ward 1                                    |
+| Collection Date    | 2026-12-15                                |
+| Water Source Types | Municipal Tap, Community Tap, Jar, Tanker |
+| Study Location     | Lokanthali, Bhaktapur, Nepal              |
 
-- **Record ID:** F06
-- **Collection date (2026-12-15):**
-- **Area / tole:Sangam Chowk**
-- **Ward:** 1
-- **Water source type:Jar**
-- **Supply days:As needed**
-- **Usual supply time:As per the person's**
-- **Supply duration (hours):30 min**
-- **Availability:Regular**
+## Remarks
 
-- **Record ID:** F07
-- **Collection date (2026-12-15):**
-- **Area / tole:Nirwachan Chowk**
-- **Ward:** 1
-- **Water source type:Community Tap**
-- **Supply days:1**
-- **Usual supply time:7:00-8:00 AM**
-- **Supply duration (hours):2**
-- **Availability:Regular**
+The collected records describe different water sources, supply schedules, supply durations, and reported availability across Ward 1, Lokanthali.
 
-- **Record ID:** F08
-- **Collection date (2026-12-15):**
-- **Area / tole:Sachet Marga Tole **
-- **Ward:** 1
-- **Water source type:Municipal Tap**
-- **Supply days:1**
-- **Usual supply time:5:00-7:00 AM**
-- **Supply duration (hours):2**
-- **Availability:Regular**
+Some water sources operate on scheduled days, while others provide water as needed. Availability also varies between regular, irregular, and interrupted conditions.
 
-- **Record ID:** F09
-- **Collection date (2026-12-15):**
-- **Area / tole:Aakash Marga Tole**
-- **Ward:** 1
-- **Water source type:Community Tap**
-- **Supply days:1**
-- **Usual supply time:6:00-8:00 AM**
-- **Supply duration (hours):2**
-- **Availability:Regular**
-
-- **Record ID:** F10
-- **Collection date (2026-12-15):**
-- **Area / tole:Adarsha Sagbari Tole**
-- **Ward:** 1
-- **Water source type:Tanker**
-- **Supply days:As needed**
-- **Usual supply time:7:00-8:00 AM**
-- **Supply duration (hours):1**
-- **Availability:Irregular**
-
-- **Record ID:** F11
-- **Collection date (2026-12-15):**
-- **Area / tole:Danfe Tole**
-- **Ward:** 1
-- **Water source type:Municipal Tap**
-- **Supply days:1**
-- **Usual supply time:6:00-8:00 AM**
-- **Supply duration (hours):2**
-- **Availability:Regular**
-
-- **Record ID:** F12
-- **Collection date (2026-12-15):**
-- **Area / tole:Dibya Darshan Tole**
-- **Ward:** 1
-- **Water source type:Jar**
-- **Supply days:As needed**
-- **Usual supply time:7:00-8:00 AM**
-- **Supply duration (hours):1**
-- **Availability:Interupted**
-
-- **Record ID:** F13
-- **Collection date (2026-12-15):**
-- **Area / tole:Ramailo Chowk**
-- **Ward:** 1
-- **Water source type:Municipal Tap**
-- **Supply days:1**
-- **Usual supply time:5:00-8:00 AM**
-- **Supply duration (hours):3**
-- **Availability:Regular**
-
-- **Record ID:** F14
-- **Collection date (2026-12-15):**
-- **Area / tole:Manohara Community**
-- **Ward:** 1
-- **Water source type:Community Tap**
-- **Supply days:1**
-- **Usual supply time:8:00-9:00 AM**
-- **Supply duration (hours):1**
-- **Availability:Regular**
-
-- **Record ID:** F15
-- **Collection date (2026-12-15):**
-- **Area / tole:API Colony**
-- **Ward:** 1
-- **Water source type:Municipal Tap, Jar**
-- **Supply days:1**
-- **Usual supply time:6:00-9:00 AM**
-- **Supply duration (hours):3**
-- **Availability:Regular, Jar is taken as per the requirement**
-
-## Information source
-
-- **Source category:** Resident / Shopkeeper / Community representative / Direct observation / Other
-- **Source note (no unnecessary personal details):**
-- **Additional observations:**
-
-## Verification
-
-- **Was the information independently checked?** Yes / No
-- **Verification date (YYYY-MM-DD):**
-- **Evidence filename or reference:**
-- **Limitations / uncertainty:**
-
-## Data entry check
-
-- [ ] Details were actually collected.
-- [ ] Date and source category are recorded.
-- [ ] Uncertain information is clearly identified.
-- [ ] The matching row has been added to `field-log.csv`.
+**Note:** These records represent the information supplied during field collection. Supply schedules and availability should be independently verified before being treated as confirmed facts.
