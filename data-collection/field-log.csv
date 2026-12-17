@@ -1,0 +1,2 @@
+record_id,area,ward,source_type,supply_days,supply_time,duration_hours,availability,checked_date,source_note,notes
+F01,Lokanthali chowk,1,Municipal Tap,"Sunday, Wednesday","6:00-8:00 AM",2,"Regular","2026-12-15","Shopkeeper","Sometimes the water cuts off before time"

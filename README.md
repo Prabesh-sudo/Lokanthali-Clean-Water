@@ -58,4 +58,4 @@ These are background references. They do not replace the student's own 15-record
 
 ## Project Screenshot
 
-![Lokanthali Water Watch](lighthouse.png)
+![Lokanthali Water Watch](screenshots/Lighthouse.png)
