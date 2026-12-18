@@ -64,7 +64,7 @@
     "MinimumJarPerWeek": "2 jars",
     "supplyDays": "As needed",
     "supplyTime": "Depends on availability",
-    "durationHours": 2,
+    "durationHours": 1,
     "availability": "Regular",
     "checkedDate": "2026-12-12",
     "sourceNote": "Bikash Poudel."
@@ -163,6 +163,7 @@
     "id": "15",
     "area": "API Colony",
     "sourceType": ["Jar", "Municipal Tap"],
+    "Price": "Rs 45 per jar",
     "supplyDays": "Tuesday, Friday",
     "supplyTime": "6:00-9:00 AM",
     "durationHours": 3,
