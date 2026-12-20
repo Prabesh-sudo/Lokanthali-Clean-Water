@@ -80,13 +80,3 @@ The collected information includes:
 
 A minimum of 15 locally verified records is included
 in the project data.
-
-## Run the Website
-
-1. Open the project folder in VS Code.
-2. Open index.html.
-3. Select Open with Live Server.
-4. Navigate to Water Information Records.
-5. Test searching, filtering and sorting.
-6. Test adding a new record.
-7. Test the favourites feature.
