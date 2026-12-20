@@ -35,8 +35,8 @@ https://prabesh-sudo.github.io/Lokanthali-Clean-Water/
 
 Copy three response-header names and values from your own Network panel. Explain them in your own words.
 
-| Header                | Actual value from DevTools        | Meaning |
-| --------------------- | --------------------------------- | ------- |
+| Header                | Actual value from DevTools        |
+| --------------------- | --------------------------------- |
 | Content-Type          | [application/json; charset=utf-8] |
 | Cache-Control         | [max-age=600]                     |
 | ETag or Last-Modified | [W/"6b226bba-1077"]               |
@@ -55,8 +55,6 @@ Open Command Prompt / PowerShell / Terminal and run:
 nslookup [prabesh-sudo].github.io
 ```
 
-Paste the actual output below and explain that DNS translates the host name into IP address information used to locate the server.
-
 ```The output:
 Server:  one.one.one.one
 Address:  1.1.1.1
@@ -69,6 +67,8 @@ Addresses:  185.199.108.153
           185.199.110.153
           185.199.111.153
           185.199.109.153
+
+
 
 ## 8. Is this website static or dynamic?
 This project is hosted as a static GitHub Pages site because the HTML, CSS, JavaScript and JSON files are served as files and there is no server-side application or database processing requests. The page has client-side interactivity: JavaScript filters and sorts records in the browser and localStorage saves favourites and user-added records on that device. Client-side interactivity does not make the hosting platform a server-rendered dynamic website.

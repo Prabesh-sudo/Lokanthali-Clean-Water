@@ -46,7 +46,7 @@ Only HTML5, CSS3 and plain JavaScript (ES6+) are used. No frameworks or librarie
 
 ## Publish
 
-Push the project to a public GitHub repository and enable GitHub Pages from **Settings → Pages → Deploy from a branch → main → /(root)**. The live URL will be `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
+**Live Website URL** https://prabesh-sudo.github.io/Lokanthali-Clean-Water/
 
 ## Official background sources
 
